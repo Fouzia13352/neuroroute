@@ -102,6 +102,13 @@ Open **http://localhost:3000** in your browser.
 
 ---
 
+## Cloud Deployment (Render + Vercel)
+
+1. **Backend on Render**: Create a **Blueprint** or **Web Service** from this GitHub repo (`render.yaml` + `backend/Dockerfile` are included, with `/api/health` health check and `ALLOWED_ORIGIN_REGEX=^https://.*\.vercel\.app$`).
+2. **Frontend on Vercel**: Import this GitHub repo on Vercel with **Root Directory** set to `frontend`, and set environment variable `NEXT_PUBLIC_API_URL` to your Render backend URL (e.g., `https://neuroroute-api.onrender.com`).
+
+---
+
 ## API Endpoints
 
 - `GET /api/health` — Service & available LLM provider status
